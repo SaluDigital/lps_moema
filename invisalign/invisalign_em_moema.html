@@ -175,6 +175,15 @@
   .quote-box .ph { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.4); color: #fff; min-height: 340px; }
   .quote-box .ph svg { stroke: #fff; }
 
+  /* casos antes e depois */
+  .cases-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 44px; }
+  .cases h2 { max-width: 640px; }
+  .cases .ba { aspect-ratio: 4/3; border-radius: 14px; }
+  .cases .ba-handle span { width: 38px; height: 38px; font-size: 18px; }
+  .cases .ba input { touch-action: pan-y; }
+  .cases .ba:focus-within { outline: 3px solid var(--brand); outline-offset: 3px; }
+  .cases-cta { text-align: center; margin-top: 44px; }
+
   /* simule */
   .sim { background: var(--tint); }
   .mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 26px; }
@@ -240,7 +249,7 @@
     .split.rev-order .ph { order: 0; }
     .split.img-left .ph { order: -1; }
     .split.rev-order .ba { order: -1; }
-    .badges, .cards4 { grid-template-columns: repeat(2, 1fr); }
+    .badges, .cards4, .cases-grid { grid-template-columns: repeat(2, 1fr); }
     .steps4 { grid-template-columns: repeat(2, 1fr); row-gap: 36px; }
     .steps4::before { display: none; }
     .rev-cards { grid-template-columns: 1fr; }
@@ -259,6 +268,7 @@
     .card .ico { margin-left: auto; margin-right: auto; }
     .btn { width: 100%; justify-content: center; }
     .rev-grid { padding: 24px 18px; }
+    .cases-grid { gap: 14px; }
   }
 </style>
 </head>
@@ -372,6 +382,41 @@
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Rápido e eficiente</h3><p>Menos consultas e acompanhamento digital preciso.</p></div>
     </div>
     <p class="foot-note">Os resultados variam de acordo com cada paciente. O plano de tratamento é definido individualmente na avaliação.</p>
+  </div>
+</section>
+
+<!-- CASOS ANTES E DEPOIS -->
+<section class="cases">
+  <div class="wrap">
+    <h2>Conheça alguns casos de tratamento com <em>Invisalign®.</em></h2>
+    <div class="cases-grid">
+      <div class="ba" style="--pos:50%">
+        <img class="ba-img" src="a_2.webp" alt="Invisalign, caso 1: depois do tratamento" loading="lazy" draggable="false" />
+        <div class="ba-before"><img class="ba-img" src="a_1.webp" alt="Invisalign, caso 1: antes do tratamento" loading="lazy" draggable="false" /></div>
+        <div class="ba-handle"><span>&#8596;</span></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois, caso 1" />
+      </div>
+      <div class="ba" style="--pos:50%">
+        <img class="ba-img" src="b_2.webp" alt="Invisalign, caso 2: depois do tratamento" loading="lazy" draggable="false" />
+        <div class="ba-before"><img class="ba-img" src="b_1.webp" alt="Invisalign, caso 2: antes do tratamento" loading="lazy" draggable="false" /></div>
+        <div class="ba-handle"><span>&#8596;</span></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois, caso 2" />
+      </div>
+      <div class="ba" style="--pos:50%">
+        <img class="ba-img" src="c_2.webp" alt="Invisalign, caso 3: depois do tratamento" loading="lazy" draggable="false" />
+        <div class="ba-before"><img class="ba-img" src="c_1.webp" alt="Invisalign, caso 3: antes do tratamento" loading="lazy" draggable="false" /></div>
+        <div class="ba-handle"><span>&#8596;</span></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois, caso 3" />
+      </div>
+      <div class="ba" style="--pos:50%">
+        <img class="ba-img" src="d_2.webp" alt="Invisalign, caso 4: depois do tratamento" loading="lazy" draggable="false" />
+        <div class="ba-before"><img class="ba-img" src="d_1.webp" alt="Invisalign, caso 4: antes do tratamento" loading="lazy" draggable="false" /></div>
+        <div class="ba-handle"><span>&#8596;</span></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois, caso 4" />
+      </div>
+    </div>
+    <div class="cases-cta"><a class="btn wa sellbot-wpp-open" href="#" data-wa><svg><use href="#i-wa"/></svg>Agende sua avaliação</a>
+      <p class="note note-loc">Atendimento particular <span class="dot">•</span> Moema, São Paulo</p></div>
   </div>
 </section>
 
@@ -514,8 +559,10 @@
 </script>
 <script>
   (function () {
-    var b = document.getElementById("ba"), r = document.getElementById("baRange"); if (!b) return;
-    r.addEventListener("input", function () { b.style.setProperty("--pos", r.value + "%"); });
+    document.querySelectorAll(".ba").forEach(function (b) {
+      var r = b.querySelector("input");
+      r.addEventListener("input", function () { b.style.setProperty("--pos", r.value + "%"); });
+    });
   })();
 </script>
 <script src="https://plugin.sellbot.tech/assets/js/sellbot_plugin.min.js"></script>
